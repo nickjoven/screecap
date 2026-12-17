@@ -300,7 +300,7 @@ class Recorder:
     def _watchdog(self):
         """Abort a wedged capture loop.
 
-        commit 0806b28 handles dxcam returning None (capture thread died).
+        commit e1da822 handles dxcam returning None (capture thread died).
         It cannot handle get_latest_frame() *blocking* forever. Here we
         watch frame_count from a side thread and, on a stall, stop the
         *camera* (never ffmpeg) and then end the loop ourselves with
